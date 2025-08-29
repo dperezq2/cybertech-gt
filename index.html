@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cursos, talleres y certificaciones en ciberseguridad en Guatemala con CyberTech. Aprende a proteger tu empresa con formación práctica y especializada.">
+    <meta property="og:title" content="CyberTech GT - Formación y Consultoría en Ciberseguridad">
+    <meta property="og:description" content="Empodérate con conocimientos en ciberseguridad a través de cursos, talleres y certificaciones con CyberTech.">
+    <meta property="og:image" content="https://cybertechgt.com/og-image.jpg">
+    <meta property="og:url" content="https://cybertechgt.com">
+    <title>CyberTech GT | Formación y Consultoría en Ciberseguridad en Guatemala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "CyberTech GT",
+            "url": "https://cybertechgt.com",
+            "logo": "https://cybertechgt.com/logo.png",
+            "description": "Formación y consultoría en ciberseguridad en Guatemala con cursos, talleres y certificaciones."
+        }
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#2563eb',
+                    },
+                }
+            },
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            position: relative;
+        }
+        .section-gradient {
+            background: linear-gradient(to bottom, #e0f2fe 0%, #f3f4f6 100%);
+        }
+        .dark .section-gradient {
+            background: linear-gradient(to bottom, #1f2937 0%, #374151 100%);
+        }
+        .texture-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/circuit-board.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-opacity: 0.1;
+            position: relative;
+        }
+        .dark .texture-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/dark-circuit.png');
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .btn-scale {
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-scale:hover {
+            transform: scale(1.05);
+        }
+        .error {
+            border-color: #ef4444;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+        }
+        body {
+            background-color: #f0f5ff;
+        }
+        .dark body {
+            background-color: #1e293b;
+        }
+        .dark .bg-gray-50 {
+            background-color: #1e293b;
+        }
+        .dark .bg-white {
+            background: linear-gradient(to bottom, #1f2937 0%, #374151 100%);
+        }
+        .dark .text-gray-900 {
+            color: #e5e7eb;
+        }
+        .dark .text-gray-600 {
+            color: #9ca3af;
+        }
+        .dark .text-blue-600 {
+            color: #60a5fa;
+        }
+        .dark .bg-blue-600 {
+            background-color: #2563eb;
+        }
+        .dark .text-blue-100 {
+            color: #bfdbfe;
+        }
+        .dark .bg-gray-800 {
+            background-color: #4b5563;
+        }
+        .dark .text-gray-400 {
+            color: #d1d5db;
+        }
+        .dark .border-gray-200 {
+            border-color: #4b5563;
+        }
+        .dark .bg-blue-100 {
+            background-color: #1e40af;
+        }
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .highlight-badge {
+            background-color: #f59e0b;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .navbar-container {
+    height: auto;
+    min-height: 5rem; /* Ensures a minimum height of 80px for other elements */
+    padding: 0.5rem 0; /* Adds vertical padding for better spacing */
+}
+    </style>
+</head>
+<body class="font-sans transition-colors duration-300">
+<!-- Theme Toggle 
+<button id="theme-toggle" class="fixed top-6 right-6 z-[100] bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-800 p-3 rounded-full hover:bg-gray-700 dark:hover:bg-gray-300 transition border-2 " aria-label="Cambiar modo oscuro">
+    <i class="fas fa-moon"></i>
+</button> -->
+
+<!-- Navbar -->
+<nav class="bg-white dark:bg-gray-800 shadow-lg fixed w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between navbar-container items-center">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="CYBERTECH_LOGO.png" alt="CyberTech GT Logo" class="h-auto w-32 sm:w-25 md:w-35" loading="lazy">
+                </div>
+            </div>
+            <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                <a href="index.html#inicio" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Inicio</a>
+                <div class="relative group">
+                    <button class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition flex items-center">
+                        Oferta Educativa <i class="fas fa-chevron-down ml-1"></i>
+                    </button>
+                    <div class="absolute hidden group-hover:block bg-white dark:bg-gray-800 shadow-lg rounded-md mt-2 w-48 z-50">
+                        <a href="cursos.html" class="block px-4 py-2 text-gray-900 dark:text-gray-100 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition">Cursos</a>
+                        <a href="suscripciones.html" class="block px-4 py-2 text-gray-900 dark:text-gray-100 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition">Suscripciones</a>
+                        <a href="talleres.html" class="block px-4 py-2 text-gray-900 dark:text-gray-100 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition">Talleres</a>
+                        <a href="certificaciones.html" class="block px-4 py-2 text-gray-900 dark:text-gray-100 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition">Certificaciones</a>
+                        <a href="consultoria.html" class="block px-4 py-2 text-gray-900 dark:text-gray-100 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition">Consultoría</a>
+                    </div>
+                </div>
+                <a href="recursos.html" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Recursos</a>
+                <a href="index.html#nosotros" class="text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 font-medium transition">Nosotros</a>
+                <a href="index.html#contacto" class="bg-blue-600 text-white px-4 py-2 rounded-md font-medium hover:bg-blue-700 dark:hover:bg-blue-500 transition btn-scale">Contacto</a>
+            </div>
+            <div class="-mr-2 flex items-center md:hidden">
+                <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none" aria-label="Abrir menú principal" aria-controls="mobile-menu" aria-expanded="false">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="index.html#inicio" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Inicio</a>
+            <a href="cursos.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Cursos</a>
+            <a href="suscripciones.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Suscripciones</a>
+            <a href="talleres.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Talleres</a>
+            <a href="certificaciones.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Certificaciones</a>
+            <a href="consultoria.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Consultoría</a>
+            <a href="recursos.html" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Recursos</a>
+            <a href="index.html#nosotros" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400">Nosotros</a>
+            <a href="index.html#contacto" class="block px-3 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 dark:hover:bg-blue-500">Contacto</a>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg text-white pt-52 pb-20 px-4 sm:px-6 lg:px-8" data-aos="fade-up">
+        <div id="particles-js"></div>
+        <div class="max-w-7xl mx-auto hero-content">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Aprende a proteger tu mundo digital</h1>
+                    <p class="text-xl mb-8 text-gray-100">Cursos, talleres y certificaciones en ciberseguridad en Guatemala con CyberTech. Capacítate con expertos para enfrentar amenazas digitales con confianza.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="cursos.html" class="bg-white text-blue-600 px-6 py-3 rounded-md font-bold text-center hover:bg-gray-100 dark:hover:bg-gray-200 transition btn-scale glow">Explorar Cursos</a>
+                        <a href="suscripciones.html#trial" class="border-2 border-white text-white px-6 py-3 rounded-md font-bold text-center hover:bg-white hover:text-blue-600 dark:hover:text-blue-700 transition btn-scale">Prueba Gratis 7 Días</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="ai-generated-8857204_1280.jpg?auto=compress&cs=tinysrgb&w=600" alt="Capacitación en ciberseguridad en Guatemala" class="rounded-lg shadow-xl floating max-w-full h-auto" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section-gradient py-12" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">+500</div>
+                    <p class="text-gray-600 dark:text-gray-400">profesionales capacitados en ciberseguridad</p>
+                </div>
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">10+</div>
+                    <p class="text-gray-600 dark:text-gray-400">cursos y talleres especializados disponibles</p>
+                </div>
+                <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-600 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">100%</div>
+                    <p class="text-gray-600 dark:text-gray-400">satisfacción en nuestras certificaciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 texture-bg" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4" data-aos="fade-up">Nuestra Oferta Educativa</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Formación práctica y certificaciones para proteger tu empresa en el entorno digital</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-laptop-code text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Cursos Individuales</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Aprende a tu ritmo con cursos en línea sobre ciberseguridad.</p>
+                    <a href="cursos.html" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Explorar Cursos <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-infinity text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Suscripción Mensual</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Acceso ilimitado a todos nuestros cursos y recursos exclusivos.</p>
+                    <a href="suscripciones.html" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Suscribirme <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 border-2 " data-aos="fade-up" data-aos-delay="300">
+                    <!-- <div class="highlight-badge">¡Enfoque Principal!</div> -->
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-chalkboard-teacher text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Talleres en Vivo</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Sesiones interactivas con expertos, cupos limitados.</p>
+                    <a href="talleres.html" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Reservar Cupo <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-certificate text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Certificaciones Premium</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Certificados reconocidos con evaluaciones avanzadas.</p>
+                    <a href="certificaciones.html" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Saber más <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="service-card bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="500">
+                    <!-- <div class="highlight-badge">Enfoque Secundario</div> -->
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-6 glow">
+                        <i class="fas fa-briefcase text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Consultoría Empresarial</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Soluciones personalizadas para fortalecer tu seguridad digital.</p>
+                    <a href="consultoria.html" class="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 flex items-center transition">Solicitar Consulta <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Equipo de capacitación en ciberseguridad" class="rounded-lg shadow-xl max-w-full h-auto" loading="lazy">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Expertos en Formación de Ciberseguridad</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">En CyberTech GT, empoderamos a profesionales y empresas en Guatemala con formación práctica en ciberseguridad. Nuestro equipo de instructores certificados cuenta con más de 15 años de experiencia.</p>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Nuestra Misión</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Capacitar a individuos y organizaciones con conocimientos prácticos y certificaciones en ciberseguridad, adaptados al contexto guatemalteco.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-certificate text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Certificaciones</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Instructores certificados en CISSP, CEH, CISM y más.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-globe-americas text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Enfoque Local</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Cursos diseñados para las amenazas específicas de Guatemala.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="clientes" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4" data-aos="fade-up">Lo que dicen nuestros estudiantes</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Profesionales que han transformado su carrera con nuestros cursos y talleres</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Estudiante María Fernández" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">María Fernández</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Analista de TI</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"El curso de ciberseguridad me dio herramientas prácticas para proteger mi empresa. ¡El certificado impulsó mi carrera!"</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Estudiante Juan Pérez" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">Juan Pérez</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Emprendedor Tecnológico</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"El taller en vivo fue increíblemente práctico. Los instructores son expertos y la experiencia valió cada centavo."</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md transition duration-300 hover:shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Estudiante Lucía Ramírez" loading="lazy">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100">Lucía Ramírez</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Gerente de Seguridad</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 italic">"La suscripción me permitió acceder a todos los cursos y mantenerme actualizada. La comunidad es un gran valor."</p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 gradient-bg text-white" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-6" data-aos="fade-up">Comienza tu formación en ciberseguridad hoy</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto text-gray-100" data-aos="fade-up" data-aos-delay="100">Únete a nuestros talleres o cursos con CyberTech y protege tu futuro digital con conocimientos prácticos.</p>
+            <a href="suscripciones.html#trial" class="bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-100 dark:hover:bg-gray-200 transition inline-block btn-scale glow" data-aos="fade-up" data-aos-delay="200">Prueba Gratis Nuestra Suscripción</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 section-gradient" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Contáctanos</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8">¿Listo para capacitarte en ciberseguridad con CyberTech? Completa el formulario para más información sobre nuestros talleres, cursos o consultoría.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Oficina Central</h4>
+                                <p class="text-gray-600 dark:text-gray-400">15 Calle 1-25, Zona 10, Ciudad de Guatemala</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-phone-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Teléfono</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+502 1234 5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4 glow">
+                                <i class="fas fa-envelope text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Correo Electrónico</h4>
+                                <p class="text-gray-600 dark:text-gray-400">info@cybertechgt.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Horario de Atención</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Lunes a Viernes: 8:00 AM - 5:00 PM<br>Sábados: 9:00 AM - 12:00 PM</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <form id="contactForm" class="bg-gray-50 dark:bg-gray-700 p-8 rounded-lg shadow-md">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Nombre Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="name-error">
+                            <p id="name-error" class="error-message hidden">Por favor, ingresa tu nombre.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="email-error">
+                            <p id="email-error" class="error-message hidden">Por favor, ingresa un correo válido.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Teléfono</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" aria-describedby="phone-error">
+                            <p id="phone-error" class="error-message hidden">Por favor, ingresa un número de teléfono.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="company" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Empresa (Opcional)</label>
+                            <input type="text" id="company" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" aria-describedby="company-error">
+                            <p id="company-error" class="error-message hidden">Por favor, ingresa el nombre de la empresa.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Interés</label>
+                            <select id="service" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="service-error">
+                                <option value="">Selecciona una opción</option>
+                                <option value="cursos">Cursos Individuales</option>
+                                <option value="suscripcion">Suscripción Mensual</option>
+                                <option value="talleres">Talleres en Vivo</option>
+                                <option value="certificaciones">Certificaciones Premium</option>
+                                <option value="consultoria">Consultoría Empresarial</option>
+                            </select>
+                            <p id="service-error" class="error-message hidden">Por favor, selecciona una opción.</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 dark:text-gray-100 font-medium mb-2">Mensaje</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required aria-describedby="message-error"></textarea>
+                            <p id="message-error" class="error-message hidden">Por favor, ingresa un mensaje.</p>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-md font-bold hover:bg-blue-700 dark:hover:bg-blue-500 transition btn-scale glow">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-gray-800 text-white py-12" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-shield-alt text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">CyberTech <span class="text-blue-400">GT</span></span>
+                    </div>
+                    <p class="text-gray-400">Formación y consultoría en ciberseguridad en Guatemala, empoderando a profesionales y empresas.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Oferta Educativa</h3>
+                    <ul class="space-y-2">
+                        <li><a href="cursos.html" class="text-gray-400 hover:text-white transition">Cursos Individuales</a></li>
+                        <li><a href="suscripciones.html" class="text-gray-400 hover:text-white transition">Suscripción Mensual</a></li>
+                        <li><a href="talleres.html" class="text-gray-400 hover:text-white transition">Talleres en Vivo</a></li>
+                        <li><a href="certificaciones.html" class="text-gray-400 hover:text-white transition">Certificaciones</a></li>
+                        <li><a href="consultoria.html" class="text-gray-400 hover:text-white transition">Consultoría</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html#inicio" class="text-gray-400 hover:text-white transition">Inicio</a></li>
+                        <li><a href="recursos.html" class="text-gray-400 hover:text-white transition">Recursos</a></li>
+                        <li><a href="index.html#nosotros" class="text-gray-400 hover:text-white transition">Nosotros</a></li>
+                        <li><a href="index.html#contacto" class="text-gray-400 hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-100">Síguenos</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-400 transition" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-medium mb-2 text-gray-100">Suscríbete a nuestro boletín</h4>
+                        <p class="text-gray-400 mb-2">Recibe noticias sobre nuevos cursos y talleres.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Tu correo" class="px-4 py-2 rounded-l-md bg-gray-800 dark:bg-gray-700 text-white focus:outline-none w-full" aria-label="Correo para boletín">
+                            <button class="bg-blue-600 px-4 py-2 rounded-r-md hover:bg-blue-700 dark:hover:bg-blue-500 transition" aria-label="Suscribirse">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 dark:border-gray-600 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 CyberTech GT. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Términos de Servicio</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/50212345678" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition btn-scale z-50" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 bg-blue-600 dark:bg-blue-500 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 dark:hover:bg-blue-400 transition hidden btn-scale z-50" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle', stroke: { width: 0, color: '#000000' } },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { grab: { distance: 200, line_linked: { opacity: 0.3 } }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            navbar.classList.toggle('shadow-lg', window.scrollY > 10);
+            document.getElementById('back-to-top').classList.toggle('hidden', window.scrollY < 300);
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            ['name', 'email', 'service', 'message'].forEach(field => {
+                const input = document.getElementById(field);
+                const error = document.getElementById(`${field}-error`);
+                if (!input.value.trim()) {
+                    input.classList.add('error');
+                    error.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                    error.classList.add('hidden');
+                }
+            });
+            if (isValid) {
+                alert('Gracias por tu mensaje. Nos pondremos en contacto contigo pronto.');
+                this.reset();
+            }
+        });
+
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            this.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+    </script>
+</body>
+</html>
